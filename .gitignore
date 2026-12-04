@@ -1,0 +1,22 @@
+# Large planetary rasters (keep locally; do not commit)
+data/raw/*.IMG
+data/raw/*.img
+data/raw/*.JP2
+data/raw/*.jp2
+data/raw/*.JP2.aux.xml
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Matplotlib
+.matplotlib/

@@ -1,0 +1,484 @@
+{
+  "site": {
+    "name": "Spirit landing site, Gusev Crater, Mars",
+    "stereo_pair": [
+      "PSP_001513_1655",
+      "PSP_001777_1650"
+    ],
+    "products": [
+      "DTEEC_001513_1655_001777_1650_U01.IMG",
+      "PSP_001777_1650_RED_A_01_ORTHO.JP2"
+    ]
+  },
+  "dtm": {
+    "filename": "DTEEC_001513_1655_001777_1650_U01.IMG",
+    "path": "/agent/repos/tmp-df2cefb085dccc8f/data/raw/DTEEC_001513_1655_001777_1650_U01.IMG",
+    "file_format": "PDS IMAGE (IMG)",
+    "file_size_bytes": 283089408,
+    "gdal_driver": "PDS",
+    "width": 6524,
+    "height": 10847,
+    "band_count": 1,
+    "dtype": "float32",
+    "crs_wkt": "PROJCS[\"EQUIRECTANGULAR MARS\",GEOGCS[\"GCS_MARS\",DATUM[\"D_MARS\",SPHEROID[\"MARS_localRadius\",3395580,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Equirectangular\"],PARAMETER[\"standard_parallel_1\",-10],PARAMETER[\"central_meridian\",175.5],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "crs_proj4": "+proj=eqc +lat_ts=-10 +lat_0=0 +lon_0=175.5 +x_0=0 +y_0=0 +R=3395580 +units=m +no_defs=True",
+    "crs_is_mars": true,
+    "crs_warnings": [],
+    "planetary_datum": "D_MARS",
+    "projection": "EQUIRECTANGULAR MARS",
+    "coordinate_units": "metre",
+    "pixel_size_x": 1.0105412400975,
+    "pixel_size_y": -1.0105412400975,
+    "affine_transform": [
+      1.0105412400975,
+      0.0,
+      -3394.4080254874016,
+      0.0,
+      -1.0105412400975,
+      -858887.2951135475
+    ],
+    "bounds": {
+      "left": -3394.4080254874016,
+      "bottom": -869848.6359448851,
+      "right": 3198.363024908688,
+      "top": -858887.2951135475
+    },
+    "bounds_crs_note": "Projected map coordinates in metres (Equirectangular Mars easting/northing).",
+    "nodata": -3.4028226550889045e+38,
+    "nodata_sources": [
+      "GDAL band nodata=-3.4028226550889045e+38",
+      "PDS MISSING_CONSTANT=16#FF7FFFFB# -> -3.4028226550889045e+38"
+    ],
+    "scale": 1.0,
+    "offset": 0.0,
+    "metadata_tags": {
+      "FILTER_NAME": "",
+      "DATA_SET_ID": "\"MRO-M-HIRISE-5-DTM-V1.0\"",
+      "PRODUCT_ID": "\"DTEEC_001513_1655_001777_1650_U01\"",
+      "PRODUCER_INSTITUTION_NAME": "\"UNIVERSITY OF ARIZONA\"",
+      "PRODUCT_TYPE": "",
+      "MISSION_NAME": "",
+      "SPACECRAFT_NAME": "",
+      "INSTRUMENT_NAME": "\"HIGH RESOLUTION IMAGING SCIENCE EXPERIMENT\"",
+      "INSTRUMENT_ID": "\"HIRISE\"",
+      "TARGET_NAME": "\"MARS\"",
+      "CENTER_FILTER_WAVELENGTH": "",
+      "BANDWIDTH": "",
+      "PRODUCT_CREATION_TIME": "",
+      "START_TIME": "",
+      "STOP_TIME": "",
+      "NOTE": ""
+    },
+    "pds_label_keywords": {
+      "PDS_VERSION_ID": "PDS3",
+      "RECORD_TYPE": "FIXED_LENGTH",
+      "RECORD_BYTES": "26096",
+      "FILE_RECORDS": "10848",
+      "^IMAGE": "2",
+      "LINES": "10847",
+      "LINE_SAMPLES": "6524",
+      "BANDS": "1",
+      "OFFSET": "0.0",
+      "SCALING_FACTOR": "1.0",
+      "NOTE": "\"Pixel values in this file represent elevations in meters",
+      "SAMPLE_BITS": "32",
+      "SAMPLE_BIT_MASK": "2#11111111111111111111111111111111#",
+      "SAMPLE_TYPE": "PC_REAL",
+      "MISSING_CONSTANT": "16#FF7FFFFB#",
+      "VALID_MINIMUM": "-1954.39",
+      "VALID_MAXIMUM": "-1833.56",
+      "DATA_SET_ID": "MRO-M-HIRISE-5-DTM-V1.0",
+      "DATA_SET_NAME": "MRO MARS HIGH RESOLUTION IMAGING SCIENCE EXPERIMENT DTM V1.0",
+      "PRODUCER_INSTITUTION_NAME": "UNIVERSITY OF ARIZONA",
+      "PRODUCER_ID": "UA",
+      "PRODUCER_FULL_NAME": "ALFRED MCEWEN, USGS-ASTROGEOLOGY ",
+      "PRODUCT_ID": "DTEEC_001513_1655_001777_1650_U01",
+      "PRODUCT_VERSION_ID": "1.0",
+      "INSTRUMENT_HOST_NAME": "MARS RECONNAISSANCE ORBITER",
+      "INSTRUMENT_HOST_ID": "MRO",
+      "INSTRUMENT_NAME": "HIGH RESOLUTION IMAGING SCIENCE EXPERIMENT",
+      "INSTRUMENT_ID": "HIRISE",
+      "TARGET_NAME": "MARS",
+      "SOURCE_PRODUCT_ID": "(PSP_001513_1655, PSP_001777_1650)",
+      "RATIONALE_DESC": "Possible location of Spirit Rover in Columbia Hills",
+      "SOFTWARE_NAME": "Socet_Set 5.4",
+      "^DATA_SET_MAP_PROJECTION": "DSMAP.CAT",
+      "MAP_PROJECTION_TYPE": "EQUIRECTANGULAR",
+      "PROJECTION_LATITUDE_TYPE": "PLANETOCENTRIC",
+      "A_AXIS_RADIUS": "3395.58",
+      "B_AXIS_RADIUS": "3395.58",
+      "C_AXIS_RADIUS": "3395.58",
+      "COORDINATE_SYSTEM_NAME": "PLANETOCENTRIC",
+      "POSITIVE_LONGITUDE_DIRECTION": "EAST",
+      "KEYWORD_LATITUDE_TYPE": "PLANETOCENTRIC",
+      "CENTER_LATITUDE": "-10.0",
+      "CENTER_LONGITUDE": "175.5",
+      "LINE_FIRST_PIXEL": "1",
+      "LINE_LAST_PIXEL": "10847",
+      "SAMPLE_FIRST_PIXEL": "1",
+      "SAMPLE_LAST_PIXEL": "6524",
+      "MAP_PROJECTION_ROTATION": "0.0",
+      "MAP_RESOLUTION": "58645.88602874",
+      "MAP_SCALE": "1.0105412400975",
+      "MAXIMUM_LATITUDE": "-14.492566129485",
+      "MINIMUM_LATITUDE": "-14.67751994921",
+      "LINE_PROJECTION_OFFSET": "-849928.49999996",
+      "SAMPLE_PROJECTION_OFFSET": "3358.4999999999",
+      "EASTERNMOST_LONGITUDE": "175.5548178",
+      "WESTERNMOST_LONGITUDE": "175.44186625",
+      "NORTH_AZIMUTH": "270.000000"
+    },
+    "statistics": {
+      "minimum": -1954.38623046875,
+      "maximum": -1833.559326171875,
+      "mean": -1935.0419910698618,
+      "std": 14.320355403947605,
+      "percentiles": {
+        "p1": -1947.564210205078,
+        "p5": -1946.2286376953125,
+        "p25": -1944.0689697265625,
+        "p50": -1937.2528076171875,
+        "p75": -1931.576416015625,
+        "p95": -1907.411865234375,
+        "p99": -1865.9623986816407
+      },
+      "valid_count": 54581673,
+      "invalid_count": 16184155,
+      "valid_percent": 77.12998567613735,
+      "invalid_percent": 22.87001432386264,
+      "total_pixels": 70765828,
+      "notes": [
+        "Percentiles estimated from a reservoir sample of 2,000,000 / 54,581,673 valid pixels."
+      ]
+    },
+    "overview_levels": [],
+    "notes": [
+      "Scale taken from PDS SCALING_FACTOR.",
+      "Offset taken from PDS OFFSET."
+    ]
+  },
+  "ortho": {
+    "filename": "PSP_001777_1650_RED_A_01_ORTHO.JP2",
+    "path": "/agent/repos/tmp-df2cefb085dccc8f/data/raw/PSP_001777_1650_RED_A_01_ORTHO.JP2",
+    "file_format": "JPEG2000 (JP2)",
+    "file_size_bytes": 334887771,
+    "gdal_driver": "PDS",
+    "width": 26095,
+    "height": 43388,
+    "band_count": 1,
+    "dtype": "uint8",
+    "crs_wkt": "PROJCS[\"EQUIRECTANGULAR MARS\",GEOGCS[\"GCS_MARS\",DATUM[\"D_MARS\",SPHEROID[\"MARS_localRadius\",3395580,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Equirectangular\"],PARAMETER[\"standard_parallel_1\",-10],PARAMETER[\"central_meridian\",175.5],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "crs_proj4": "+proj=eqc +lat_ts=-10 +lat_0=0 +lon_0=175.5 +x_0=0 +y_0=0 +R=3395580 +units=m +no_defs=True",
+    "crs_is_mars": true,
+    "crs_warnings": [],
+    "planetary_datum": "D_MARS",
+    "projection": "EQUIRECTANGULAR MARS",
+    "coordinate_units": "metre",
+    "pixel_size_x": 0.25263531002438,
+    "pixel_size_y": -0.25263531002438,
+    "affine_transform": [
+      0.25263531002438,
+      0.0,
+      -3393.397484247472,
+      0.0,
+      -0.25263531002438,
+      -858888.3056548198
+    ],
+    "bounds": {
+      "left": -3393.397484247472,
+      "bottom": -869849.6464861577,
+      "right": 3199.120930838724,
+      "top": -858888.3056548198
+    },
+    "bounds_crs_note": "Projected map coordinates in metres (Equirectangular Mars easting/northing).",
+    "nodata": 0.0,
+    "nodata_sources": [
+      "PDS CORE_NULL=0"
+    ],
+    "scale": 1.0,
+    "offset": 0.0,
+    "metadata_tags": {
+      "FILTER_NAME": "",
+      "DATA_SET_ID": "\"MRO-M-HIRISE-5-DTM-V1.0\"",
+      "PRODUCT_ID": "\"PSP_001777_1650_RED_A_01_ORTHO\"",
+      "PRODUCER_INSTITUTION_NAME": "\"UNIVERSITY OF ARIZONA\"",
+      "PRODUCT_TYPE": "",
+      "MISSION_NAME": "",
+      "SPACECRAFT_NAME": "",
+      "INSTRUMENT_NAME": "\"HIGH RESOLUTION IMAGING SCIENCE EXPERIMENT\"",
+      "INSTRUMENT_ID": "\"HIRISE\"",
+      "TARGET_NAME": "\"MARS\"",
+      "CENTER_FILTER_WAVELENGTH": "",
+      "BANDWIDTH": "",
+      "PRODUCT_CREATION_TIME": "",
+      "START_TIME": "",
+      "STOP_TIME": "",
+      "NOTE": ""
+    },
+    "pds_label_keywords": {
+      "PDS_VERSION_ID": "PDS3",
+      "DATA_SET_ID": "MRO-M-HIRISE-5-DTM-V1.0",
+      "DATA_SET_NAME": "MRO MARS HIGH RESOLUTION IMAGING SCIENCE EXPERIMENT DTM V1.0",
+      "PRODUCER_INSTITUTION_NAME": "UNIVERSITY OF ARIZONA",
+      "PRODUCER_ID": "UA",
+      "PRODUCER_FULL_NAME": "ALFRED MCEWEN, USGS-ASTROGEOLOGY ",
+      "PRODUCT_ID": "PSP_001777_1650_RED_A_01_ORTHO",
+      "PRODUCT_VERSION_ID": "1.0",
+      "INSTRUMENT_HOST_NAME": "MARS RECONNAISSANCE ORBITER",
+      "INSTRUMENT_HOST_ID": "MRO",
+      "INSTRUMENT_NAME": "HIGH RESOLUTION IMAGING SCIENCE EXPERIMENT",
+      "INSTRUMENT_ID": "HIRISE",
+      "TARGET_NAME": "MARS",
+      "SOURCE_PRODUCT_ID": "(PSP_001777_1650",
+      "RATIONALE_DESC": "Possible location of Spirit Rover in Columbia Hills",
+      "SOFTWARE_NAME": "Socet_Set 5.4",
+      "^DATA_SET_MAP_PROJECTION": "DSMAP.CAT",
+      "MAP_PROJECTION_TYPE": "EQUIRECTANGULAR",
+      "PROJECTION_LATITUDE_TYPE": "PLANETOCENTRIC",
+      "A_AXIS_RADIUS": "3395.58",
+      "B_AXIS_RADIUS": "3395.58",
+      "C_AXIS_RADIUS": "3395.58",
+      "COORDINATE_SYSTEM_NAME": "PLANETOCENTRIC",
+      "POSITIVE_LONGITUDE_DIRECTION": "EAST",
+      "KEYWORD_LATITUDE_TYPE": "PLANETOCENTRIC",
+      "CENTER_LATITUDE": "-10.0",
+      "CENTER_LONGITUDE": "175.5",
+      "LINE_FIRST_PIXEL": "1",
+      "LINE_LAST_PIXEL": "43388",
+      "SAMPLE_FIRST_PIXEL": "1",
+      "SAMPLE_LAST_PIXEL": "26095",
+      "MAP_PROJECTION_ROTATION": "0.0",
+      "MAP_RESOLUTION": "234583.54411495",
+      "MAP_SCALE": "0.25263531002438",
+      "MAXIMUM_LATITUDE": "-14.492566129485",
+      "MINIMUM_LATITUDE": "-14.67751994921",
+      "LINE_PROJECTION_OFFSET": "-3399716.4999999",
+      "SAMPLE_PROJECTION_OFFSET": "13431.5",
+      "EASTERNMOST_LONGITUDE": "175.5548178",
+      "WESTERNMOST_LONGITUDE": "175.44186625",
+      "NORTH_AZIMUTH": "270.000000",
+      "FILE_NAME": "PSP_001777_1650_RED_A_01_ORTHO.IMG",
+      "RECORD_TYPE": "FIXED_LENGTH",
+      "ENCODING_TYPE": "JP2",
+      "ENCODING_TYPE_VERSION_NAME": "ISO/IEC15444-1:2004",
+      "INTERCHANGE_FORMAT": "BINARY",
+      "UNCOMPRESSED_FILE_NAME": "PSP_001777_1650_RED_A_01_ORTHO.IMG",
+      "REQUIRED_STORAGE_BYTES": "1132209860",
+      "^DESCRIPTION": "JP2INFO.TXT",
+      "RECORD_BYTES": "26095",
+      "FILE_RECORDS": "43388",
+      "^IMAGE": "PSP_001777_1650_RED_A_01_ORTHO.IMG",
+      "LINES": "43388",
+      "LINE_SAMPLES": "26095",
+      "BANDS": "1",
+      "BAND_STORAGE_TYPE": "BAND_SEQUENTIAL",
+      "OFFSET": "0.0000000000000000",
+      "SCALING_FACTOR": "1.0000000000000000",
+      "SAMPLE_BITS": "8",
+      "SAMPLE_BIT_MASK": "2#11111111#",
+      "SAMPLE_TYPE": "MSB_UNSIGNED_INTEGER",
+      "CORE_NULL": "0",
+      "CORE_LOW_REPR_SATURATION": "1",
+      "CORE_LOW_INSTR_SATURATION": "1",
+      "CORE_HIGH_REPR_SATURATION": "255",
+      "CORE_HIGH_INSTR_SATURATION": "255",
+      "CENTER_FILTER_WAVELENGTH": "700",
+      "FILTER_NAME": "RED"
+    },
+    "statistics": {
+      "minimum": 1.0,
+      "maximum": 254.0,
+      "mean": 139.26130886543373,
+      "std": 29.358673250419812,
+      "percentiles": {
+        "p1": 57.0,
+        "p5": 92.0,
+        "p25": 124.0,
+        "p50": 139.0,
+        "p75": 155.0,
+        "p95": 189.0,
+        "p99": 214.0
+      },
+      "valid_count": 872950015,
+      "invalid_count": 259259845,
+      "valid_percent": 77.10143197304428,
+      "invalid_percent": 22.898568026955708,
+      "total_pixels": 1132209860,
+      "notes": [
+        "Percentiles estimated from a reservoir sample of 2,000,000 / 872,950,015 valid pixels."
+      ]
+    },
+    "overview_levels": [
+      [
+        13047,
+        21694
+      ],
+      [
+        6523,
+        10847
+      ],
+      [
+        3261,
+        5423
+      ],
+      [
+        1630,
+        2711
+      ],
+      [
+        815,
+        1355
+      ],
+      [
+        407,
+        677
+      ],
+      [
+        203,
+        338
+      ],
+      [
+        101,
+        169
+      ],
+      [
+        50,
+        84
+      ]
+    ],
+    "notes": [
+      "Scale taken from PDS SCALING_FACTOR.",
+      "Offset taken from PDS OFFSET.",
+      "JP2 embedded CRS differs from PDS-label CRS used for this report. The PDS label CRS is preferred for alignment with the DTM."
+    ]
+  },
+  "jp2_embedded_crs_note": {
+    "message": "JP2 embedded CRS differs from PDS-label CRS used for this report. The PDS label CRS is preferred for alignment with the DTM.",
+    "jp2_crs_wkt": "PROJCS[\"Equirectangular MARS\",GEOGCS[\"GCS_MARS\",DATUM[\"unnamed\",SPHEROID[\"unnamed\",3396190,0]],PRIMEM[\"Reference meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Equirectangular\"],PARAMETER[\"latitude_of_origin\",-10],PARAMETER[\"central_meridian\",175.5],PARAMETER[\"standard_parallel_1\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "jp2_planetary_datum": "unnamed",
+    "jp2_projection": "Equirectangular MARS",
+    "jp2_crs_is_mars": true,
+    "jp2_warnings": []
+  },
+  "comparison": {
+    "crs": {
+      "both_present": true,
+      "identical_wkt": true,
+      "compatible_mars_projection": true,
+      "notes": [
+        "CRS WKT strings are identical."
+      ],
+      "params_a": {
+        "semi_major": 3395580.0,
+        "lat_ts_or_origin": -10.0,
+        "lon_0": 175.5
+      },
+      "params_b": {
+        "semi_major": 3395580.0,
+        "lat_ts_or_origin": -10.0,
+        "lon_0": 175.5
+      }
+    },
+    "same_dimensions": false,
+    "dimensions": {
+      "dtm": [
+        6524,
+        10847
+      ],
+      "ortho": [
+        26095,
+        43388
+      ],
+      "width_ratio_ortho_over_dtm": 3.9998467198038012,
+      "height_ratio_ortho_over_dtm": 4.0
+    },
+    "resolution": {
+      "dtm_m_per_px": [
+        1.0105412400975,
+        1.0105412400975
+      ],
+      "ortho_m_per_px": [
+        0.25263531002438,
+        0.25263531002438
+      ],
+      "same_resolution": false
+    },
+    "affine": {
+      "dtm": [
+        1.0105412400975,
+        0.0,
+        -3394.4080254874016,
+        0.0,
+        -1.0105412400975,
+        -858887.2951135475
+      ],
+      "ortho": [
+        0.25263531002438,
+        0.0,
+        -3393.397484247472,
+        0.0,
+        -0.25263531002438,
+        -858888.3056548198
+      ],
+      "identical": false
+    },
+    "bounds": {
+      "dtm": {
+        "left": -3394.4080254874016,
+        "bottom": -869848.6359448851,
+        "right": 3198.363024908688,
+        "top": -858887.2951135475
+      },
+      "ortho": {
+        "left": -3393.397484247472,
+        "bottom": -869849.6464861577,
+        "right": 3199.120930838724,
+        "top": -858888.3056548198
+      },
+      "dtm_bounds_note": "Projected map coordinates in metres (Equirectangular Mars easting/northing).",
+      "ortho_bounds_note": "Projected map coordinates in metres (Equirectangular Mars easting/northing)."
+    },
+    "identical_pixel_grid": false,
+    "spatial_overlap": {
+      "has_overlap": true,
+      "intersection_bounds": {
+        "left": -3393.397484247472,
+        "bottom": -869848.6359448851,
+        "right": 3198.363024908688,
+        "top": -858888.3056548198
+      },
+      "intersection_area_m2": 72247872.37336028,
+      "fraction_of_dtm": 0.9997545425426748,
+      "fraction_of_ortho": 0.9997928546538636,
+      "note": "Overlap computed in each raster's reported projected metres. Valid only if both CRS definitions are compatible."
+    },
+    "alignment_recommendation": {
+      "needs_reprojection": false,
+      "needs_resampling": true,
+      "needs_grid_alignment_to_dtm": true,
+      "summary": "ORTHO and DTM share a compatible Mars Equirectangular CRS family but are NOT on an identical pixel grid. The ORTHO is finer resolution (~0.25 m) than the DTM (~1.01 m) and must be resampled / aggregated onto the DTM grid before pixel-wise fusion. Integer scale factor suggests clean pyramid alignment is feasible."
+    },
+    "warnings": [
+      "Resolutions differ; ORTHO must be resampled to the DTM grid for co-registration.",
+      "Sharing a CRS is not the same as sharing an identical pixel grid."
+    ],
+    "grid_phase": {
+      "resolution_scale_x": 3.999999999999921,
+      "resolution_scale_y": 3.999999999999921,
+      "origin_delta_x_m": 1.0105412399293527,
+      "origin_delta_y_m": -1.0105412723496556,
+      "origin_delta_in_ortho_pixels_x": 3.9999999993343476,
+      "origin_delta_in_ortho_pixels_y": -4.000000127662818,
+      "integer_scale_factor": true,
+      "phase_aligned_for_integer_scale": true
+    }
+  },
+  "figure_path": "/agent/repos/tmp-df2cefb085dccc8f/outputs/figures/raw_data_overview.png",
+  "constraints_honored": [
+    "Original raw files were not modified",
+    "No Earth WGS84/EPSG:4326 substitution for missing Mars CRS",
+    "Negative DTM elevations were not treated as invalid a priori",
+    "No slope/roughness/risk/cost maps generated",
+    "No Spirit trajectory, patches, A*, or ML processing"
+  ]
+}
