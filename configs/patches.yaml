@@ -1,0 +1,65 @@
+# Terrain patch dataset built from Terrain Preprocessing v1.0.
+# This file does not change slope, roughness, risk, or obstacle products.
+# Patch extraction crops the frozen rasters. It does not resample them.
+
+terrain:
+  version: "1.0"
+  processed_dir: data/processed
+  config: configs/terrain.yaml
+  metadata: data/processed/metadata.json
+
+patches:
+  size: 256
+  stride: 128
+  # Stated before the grid was measured. The generator uses every stride origin
+  # that fits, plus one terminal origin on each axis when the far edge is not
+  # already on that stride, and records the actual count.
+  stated_candidate_windows: 4150
+  minimum_elevation_valid_ratio: 0.95
+  minimum_feature_valid_ratio: 0.95
+  minimum_free_space_ratio: 0.50 # might need to be changed afterwards
+  minimum_largest_component_ratio: 0.50  # might need to be changed afterwards
+  # 4-connected free space. The ratio is the largest component divided by the
+  # number of free pixels. Obstacle density is not a rejection criterion.
+  connectivity: 4
+  seed: 42
+
+spatial_split:
+  buffer_pixels: 256
+  # Half-open row bands across the full raster width, north to south.
+  # Content fractions of these bands are 70% train, 15% validation, 15% test.
+  # Six buffer bands of 256 pixels separate different splits. Patches must lie
+  # entirely inside one content band, so no source pixel is shared across splits.
+  # This is a within-site split of one HiRISE scene, not a cross-site split.
+  bands:
+    - {split: train, row_start: 0, row_end: 2173}
+    - {split: buffer, row_start: 2173, row_end: 2429}
+    - {split: val, row_start: 2429, row_end: 3127}
+    - {split: buffer, row_start: 3127, row_end: 3383}
+    - {split: test, row_start: 3383, row_end: 4081}
+    - {split: buffer, row_start: 4081, row_end: 4337}
+    - {split: train, row_start: 4337, row_end: 6510}
+    - {split: buffer, row_start: 6510, row_end: 6766}
+    - {split: val, row_start: 6766, row_end: 7464}
+    - {split: buffer, row_start: 7464, row_end: 7720}
+    - {split: test, row_start: 7720, row_end: 8418}
+    - {split: buffer, row_start: 8418, row_end: 8674}
+    - {split: train, row_start: 8674, row_end: 10847}
+
+extreme_pit:
+  # Flag only. Patches that cover this DTM pit are kept.
+  row: 8104
+  cols: [3567, 3568]
+
+outputs:
+  reports_dir: outputs/reports/patches
+  figures_dir: outputs/figures/patches
+  dataset_dir: data/patches/v1
+
+limitations:
+  - "The Mars equirectangular projection introduces approximately 1.7% east-west distance distortion at this site. Slope and roughness keep the projected-metre approximation."
+  - "The source DTM contains millimetre-scale coherent horizontal roughness texture. Patch extraction does not filter or smooth it."
+  - "An extreme local pit near row 8104 and columns 3567-3568 may be a stereo reconstruction artifact. Patches that contain it are flagged and retained."
+  - "Traversability is a geometric heuristic, not a calibrated physical rover mobility probability."
+  - "The obstacle mask remains the authority for whether a pixel is blocked. A traversability value of 0 also marks blocked cells."
+  - "Under the frozen v1.0 references, risk is slope-dominated because the roughness distribution sits far below the 0.5 m reference."

@@ -1,0 +1,702 @@
+{
+  "dataset_name": "Expert Trajectory Dataset",
+  "dataset_version": "1.0",
+  "status": "validated",
+  "source_dataset_version": "1.0",
+  "source_dataset_fingerprint": "fa56004aae2425c4e9f93cad4901c0838aad16fc83c6e1d8753aa387c016edc3",
+  "config_fingerprint": "d37c1b101fa7605ee43fa87f1822349c44dc1e57a0e636a6e8815d3837b90f55",
+  "dataset_fingerprint": "929db255d0865869a90d58f315d02fe216109b0c4c06e5948cbc96f65988bdad",
+  "seed": 42,
+  "beta_values": [
+    0.0,
+    1.0,
+    2.5,
+    5.0,
+    10.0,
+    20.0,
+    30.0
+  ],
+  "beta_reference": 30.0,
+  "preference_encodings": {
+    "linear": "beta / 30",
+    "log": "log1p(beta) / log1p(30)",
+    "inverse_linear": "p_linear * 30",
+    "inverse_log": "expm1(p_log * log1p(30))"
+  },
+  "coordinate_convention": "x = 2*col/(W-1)-1; y = 1-2*row/(H-1); positive y is north",
+  "waypoint_count": 256,
+  "resampling": "Piecewise-linear uniform arc length. Not physical time and not a discrete A* optimum.",
+  "schema": {
+    "start_rc": {
+      "shape": "(n_pairs, 2)",
+      "dtype": "int32"
+    },
+    "goal_rc": {
+      "shape": "(n_pairs, 2)",
+      "dtype": "int32"
+    },
+    "start_normalized": {
+      "shape": "(n_pairs, 2)",
+      "dtype": "float32"
+    },
+    "goal_normalized": {
+      "shape": "(n_pairs, 2)",
+      "dtype": "float32"
+    },
+    "beta": {
+      "shape": "(7,)",
+      "dtype": "float64"
+    },
+    "preference_linear": {
+      "shape": "(7,)",
+      "dtype": "float64",
+      "definition": "beta / 30"
+    },
+    "preference_log": {
+      "shape": "(7,)",
+      "dtype": "float64",
+      "definition": "log1p(beta) / log1p(30)"
+    },
+    "waypoints_normalized": {
+      "shape": "(n_pairs, 7, 256, 2)",
+      "dtype": "float32"
+    },
+    "raw_rc": {
+      "shape": "(n_raw_nodes, 2)",
+      "dtype": "int32"
+    },
+    "raw_offsets": {
+      "shape": "(n_pairs * 7 + 1,)",
+      "dtype": "int64"
+    },
+    "planning_success": {
+      "shape": "(n_pairs, 7)",
+      "dtype": "uint8"
+    },
+    "path_valid": {
+      "shape": "(n_pairs, 7)",
+      "dtype": "uint8"
+    },
+    "representation_valid": {
+      "shape": "(n_pairs, 7)",
+      "dtype": "uint8"
+    },
+    "failure_code": {
+      "shape": "(n_pairs, 7)",
+      "dtype": "int16"
+    },
+    "path_sha256": {
+      "shape": "(n_pairs, 7, 32)",
+      "dtype": "uint8"
+    },
+    "waypoint_sha256": {
+      "shape": "(n_pairs, 7, 32)",
+      "dtype": "uint8"
+    },
+    "discrete_length_m": {
+      "shape": "(n_pairs, 7)",
+      "dtype": "float64",
+      "role": "authoritative A* length"
+    },
+    "discrete_risk": {
+      "shape": "(n_pairs, 7)",
+      "dtype": "float64",
+      "role": "authoritative A* accumulated risk"
+    },
+    "discrete_cost": {
+      "shape": "(n_pairs, 7)",
+      "dtype": "float64",
+      "role": "authoritative A* objective"
+    },
+    "continuous_length_m": {
+      "shape": "(n_pairs, 7)",
+      "dtype": "float64"
+    },
+    "continuous_risk": {
+      "shape": "(n_pairs, 7)",
+      "dtype": "float64"
+    },
+    "resampled_length_m": {
+      "shape": "(n_pairs, 7)",
+      "dtype": "float64"
+    },
+    "resampled_risk": {
+      "shape": "(n_pairs, 7)",
+      "dtype": "float64"
+    },
+    "endpoint_error_m": {
+      "shape": "(n_pairs, 7)",
+      "dtype": "float64"
+    },
+    "chord_deviation_m": {
+      "shape": "(n_pairs, 7)",
+      "dtype": "float64"
+    },
+    "runtime_s": {
+      "shape": "(n_pairs, 7)",
+      "dtype": "float64"
+    },
+    "expanded": {
+      "shape": "(n_pairs, 7)",
+      "dtype": "int32"
+    },
+    "metadata_json": {
+      "shape": "(n_bytes,)",
+      "dtype": "uint8"
+    }
+  },
+  "missing_value": "NaN means this preference slot has no stored trajectory.",
+  "counts": {
+    "train": {
+      "patches": 1596,
+      "pairs": 31920,
+      "queries": 223440,
+      "planning_success": 223440,
+      "representation_valid": 223430,
+      "complete_groups": 31917,
+      "planning_complete_groups": 31920,
+      "sampling_failures": 0
+    },
+    "val": {
+      "patches": 316,
+      "pairs": 6320,
+      "queries": 44240,
+      "planning_success": 44240,
+      "representation_valid": 44240,
+      "complete_groups": 6320,
+      "planning_complete_groups": 6320,
+      "sampling_failures": 0
+    },
+    "test": {
+      "patches": 238,
+      "pairs": 4760,
+      "queries": 33320,
+      "planning_success": 33320,
+      "representation_valid": 33320,
+      "complete_groups": 4760,
+      "planning_complete_groups": 4760,
+      "sampling_failures": 0
+    }
+  },
+  "fidelity": {
+    "train": {
+      "representation_checked": 223440,
+      "representation_valid": 223430,
+      "endpoint_error_m": {
+        "n": 223430,
+        "median": 2.8485553672839434e-06,
+        "p95": 4.293473070379894e-06,
+        "p99": 4.898164959765453e-06,
+        "min": 9.136815415280002e-08,
+        "max": 5.366482198610441e-06
+      },
+      "chord_deviation_m": {
+        "n": 223430,
+        "median": 0.09657386752501773,
+        "p95": 0.17524194733775625,
+        "p99": 0.19241051362585115,
+        "min": 1.505821956016007e-08,
+        "max": 0.704784856010169
+      },
+      "absolute_relative_length": {
+        "n": 223430,
+        "median": 0.00356837203824357,
+        "p95": 0.009117542941758422,
+        "p99": 0.011729107461052294,
+        "min": 3.7500312773198457e-16,
+        "max": 0.020344849394527076
+      },
+      "absolute_relative_risk": {
+        "n": 223430,
+        "median": 0.0030928935218198683,
+        "p95": 0.008203088158024611,
+        "p99": 0.010882689305244034,
+        "min": 0.0,
+        "max": 0.024013701529453518
+      },
+      "max_discrete_metric_gap": {
+        "n": 223440,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "val": {
+      "representation_checked": 44240,
+      "representation_valid": 44240,
+      "endpoint_error_m": {
+        "n": 44240,
+        "median": 2.8924779066822575e-06,
+        "p95": 4.337190782792872e-06,
+        "p99": 4.912956371843534e-06,
+        "min": 1.497810131478666e-07,
+        "max": 5.366482198610441e-06
+      },
+      "chord_deviation_m": {
+        "n": 44240,
+        "median": 0.09614157994080827,
+        "p95": 0.1763500958779013,
+        "p99": 0.1932187947193018,
+        "min": 2.2587357761949534e-08,
+        "max": 0.271749584179277
+      },
+      "absolute_relative_length": {
+        "n": 44240,
+        "median": 0.0034535466747476137,
+        "p95": 0.008900594727238614,
+        "p99": 0.011536111986528373,
+        "min": 1.255590829459769e-16,
+        "max": 0.018012188187112477
+      },
+      "absolute_relative_risk": {
+        "n": 44240,
+        "median": 0.0029562057187920133,
+        "p95": 0.007966990752261113,
+        "p99": 0.010758619808713085,
+        "min": 0.0,
+        "max": 0.019949883909735386
+      },
+      "max_discrete_metric_gap": {
+        "n": 44240,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "test": {
+      "representation_checked": 33320,
+      "representation_valid": 33320,
+      "endpoint_error_m": {
+        "n": 33320,
+        "median": 2.8097437236753003e-06,
+        "p95": 4.235863856372298e-06,
+        "p99": 4.858376587648976e-06,
+        "min": 1.6721595201433634e-07,
+        "max": 5.324061431838537e-06
+      },
+      "chord_deviation_m": {
+        "n": 33320,
+        "median": 0.0967948060369444,
+        "p95": 0.17627499450546166,
+        "p99": 0.19384345961630675,
+        "min": 1.5058233771014784e-08,
+        "max": 0.3289040571036279
+      },
+      "absolute_relative_length": {
+        "n": 33320,
+        "median": 0.0035225316228962517,
+        "p95": 0.009132961276088928,
+        "p99": 0.011911029789386685,
+        "min": 2.163479583069143e-15,
+        "max": 0.017962764342048555
+      },
+      "absolute_relative_risk": {
+        "n": 33320,
+        "median": 0.0030549083065321055,
+        "p95": 0.0081865159244844,
+        "p99": 0.01101326824933816,
+        "min": 1.204313602725211e-16,
+        "max": 0.02026356267056961
+      },
+      "max_discrete_metric_gap": {
+        "n": 33320,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "acceptance": {
+    "train": {
+      "p95_chord_deviation_m": 0.17524194733775625,
+      "p95_absolute_relative_length": 0.009117542941758422,
+      "chord_within_1m": true,
+      "length_within_1_percent": true,
+      "meets_training_rule": true
+    },
+    "val": {
+      "p95_chord_deviation_m": 0.1763500958779013,
+      "p95_absolute_relative_length": 0.008900594727238614,
+      "chord_within_1m": true,
+      "length_within_1_percent": true,
+      "meets_training_rule": true
+    },
+    "test": {
+      "p95_chord_deviation_m": 0.17627499450546166,
+      "p95_absolute_relative_length": 0.009132961276088928,
+      "chord_within_1m": true,
+      "length_within_1_percent": true,
+      "meets_training_rule": true
+    }
+  },
+  "preference_analysis": {
+    "train": {
+      "groups": 31920,
+      "planning_complete_groups": 31920,
+      "representation_complete_groups": 31917,
+      "raw_risk_nonincreasing_rate": 1.0,
+      "raw_length_nondecreasing_rate": 1.0,
+      "resampled_risk_nonincreasing_rate": 0.9986840868502679,
+      "resampled_length_nondecreasing_rate": 0.38575054046432933,
+      "resampled_risk_violation": {
+        "n": 31917,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "min": 0.0,
+        "max": 0.13926797245181177
+      },
+      "resampled_length_violation_m": {
+        "n": 31917,
+        "median": 0.038545086307919973,
+        "p95": 0.523076266800183,
+        "p99": 0.9260064640086718,
+        "min": 0.0,
+        "max": 2.6714985117521337
+      },
+      "resampled_risk_within_material_floor": 0.9998433436726509,
+      "resampled_length_within_material_floor": 0.530219005545634,
+      "unique_raw_paths": {
+        "n": 31920,
+        "median": 5.0,
+        "p95": 7.0,
+        "p99": 7.0,
+        "min": 1.0,
+        "max": 7.0
+      },
+      "unique_resampled_paths": {
+        "n": 31917,
+        "median": 5.0,
+        "p95": 7.0,
+        "p99": 7.0,
+        "min": 1.0,
+        "max": 7.0
+      },
+      "adjacent_raw_repetition_mean": 0.3430398913951545,
+      "adjacent_resampled_repetition_mean": 0.3430721350168666,
+      "relative_risk_reduction": {
+        "n": 31920,
+        "median": 0.3278239904184438,
+        "p95": 0.49945605862750114,
+        "p99": 0.5801382055428902,
+        "min": 0.0,
+        "max": 0.7614861809709068
+      },
+      "relative_length_increase": {
+        "n": 31920,
+        "median": 0.06703026406829363,
+        "p95": 0.19579048125515966,
+        "p99": 0.30343132583781146,
+        "min": -9.73305309029053e-16,
+        "max": 1.1618821554309464
+      },
+      "preference_sensitive_groups": 31905,
+      "preference_insensitive_groups": 5,
+      "median_risk_reduction_by_distance": {
+        "short": 0.2724199045571691,
+        "medium": 0.32957096209347636,
+        "long": 0.36441672765724464
+      },
+      "median_risk_reduction_by_class": {
+        "low_contrast": 0.3300225626011922,
+        "moderate_contrast": 0.332481152883383,
+        "high_contrast": 0.3184044377904691
+      }
+    },
+    "val": {
+      "groups": 6320,
+      "planning_complete_groups": 6320,
+      "representation_complete_groups": 6320,
+      "raw_risk_nonincreasing_rate": 1.0,
+      "raw_length_nondecreasing_rate": 1.0,
+      "resampled_risk_nonincreasing_rate": 0.9965189873417721,
+      "resampled_length_nondecreasing_rate": 0.4112341772151899,
+      "resampled_risk_violation": {
+        "n": 6320,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "min": 0.0,
+        "max": 0.1202699381558574
+      },
+      "resampled_length_violation_m": {
+        "n": 6320,
+        "median": 0.028253686501926722,
+        "p95": 0.49561779130914957,
+        "p99": 0.8788095947713374,
+        "min": 0.0,
+        "max": 1.8840205379355268
+      },
+      "resampled_risk_within_material_floor": 0.9998417721518987,
+      "resampled_length_within_material_floor": 0.5593354430379747,
+      "unique_raw_paths": {
+        "n": 6320,
+        "median": 5.0,
+        "p95": 7.0,
+        "p99": 7.0,
+        "min": 1.0,
+        "max": 7.0
+      },
+      "unique_resampled_paths": {
+        "n": 6320,
+        "median": 5.0,
+        "p95": 7.0,
+        "p99": 7.0,
+        "min": 1.0,
+        "max": 7.0
+      },
+      "adjacent_raw_repetition_mean": 0.34243143459915615,
+      "adjacent_resampled_repetition_mean": 0.34243143459915615,
+      "relative_risk_reduction": {
+        "n": 6320,
+        "median": 0.32213973873705276,
+        "p95": 0.5082099953652881,
+        "p99": 0.5884738944864689,
+        "min": 0.0,
+        "max": 0.6940214861522412
+      },
+      "relative_length_increase": {
+        "n": 6320,
+        "median": 0.06723019504305469,
+        "p95": 0.2085574670672789,
+        "p99": 0.332255682360439,
+        "min": -3.6429489087929607e-16,
+        "max": 0.7352129483904402
+      },
+      "preference_sensitive_groups": 6319,
+      "preference_insensitive_groups": 1,
+      "median_risk_reduction_by_distance": {
+        "short": 0.2635775171810591,
+        "medium": 0.32472823563287,
+        "long": 0.3585575574832972
+      },
+      "median_risk_reduction_by_class": {
+        "high_contrast": 0.3064102996389475,
+        "moderate_contrast": 0.3310708676125215,
+        "low_contrast": 0.32975330051428
+      }
+    },
+    "test": {
+      "groups": 4760,
+      "planning_complete_groups": 4760,
+      "representation_complete_groups": 4760,
+      "raw_risk_nonincreasing_rate": 1.0,
+      "raw_length_nondecreasing_rate": 1.0,
+      "resampled_risk_nonincreasing_rate": 0.9960084033613446,
+      "resampled_length_nondecreasing_rate": 0.4184873949579832,
+      "resampled_risk_violation": {
+        "n": 4760,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "min": 0.0,
+        "max": 0.01683337851502742
+      },
+      "resampled_length_violation_m": {
+        "n": 4760,
+        "median": 0.026239466126575905,
+        "p95": 0.4697926833297454,
+        "p99": 0.8232062527480078,
+        "min": 0.0,
+        "max": 1.486714098411852
+      },
+      "resampled_risk_within_material_floor": 1.0,
+      "resampled_length_within_material_floor": 0.5644957983193277,
+      "unique_raw_paths": {
+        "n": 4760,
+        "median": 5.0,
+        "p95": 7.0,
+        "p99": 7.0,
+        "min": 2.0,
+        "max": 7.0
+      },
+      "unique_resampled_paths": {
+        "n": 4760,
+        "median": 5.0,
+        "p95": 7.0,
+        "p99": 7.0,
+        "min": 2.0,
+        "max": 7.0
+      },
+      "adjacent_raw_repetition_mean": 0.3269257703081232,
+      "adjacent_resampled_repetition_mean": 0.3269257703081232,
+      "relative_risk_reduction": {
+        "n": 4760,
+        "median": 0.3250776018401593,
+        "p95": 0.5042528944033899,
+        "p99": 0.5805448411833026,
+        "min": 0.010274807196191216,
+        "max": 0.7143887092755773
+      },
+      "relative_length_increase": {
+        "n": 4760,
+        "median": 0.0720765762631992,
+        "p95": 0.2230870328058875,
+        "p99": 0.34864820724513396,
+        "min": -9.137893570556586e-16,
+        "max": 0.6536029629017021
+      },
+      "preference_sensitive_groups": 4760,
+      "preference_insensitive_groups": 0,
+      "median_risk_reduction_by_distance": {
+        "short": 0.2693736377435577,
+        "medium": 0.3271733874654662,
+        "long": 0.3591378608131759
+      },
+      "median_risk_reduction_by_class": {
+        "high_contrast": 0.3160049038450888,
+        "moderate_contrast": 0.3327370780596992,
+        "low_contrast": 0.33840206532798633
+      }
+    }
+  },
+  "failure_counts": {
+    "validation_disagreements": 0,
+    "identity": 0,
+    "recorded_representation_failures": 10
+  },
+  "recorded_representation_failures": [
+    {
+      "patch_id": "r09600_c05504",
+      "split": "train",
+      "pair_id": "p11",
+      "beta": 1.0,
+      "failure_code": 3,
+      "reasons": [
+        "collision"
+      ]
+    },
+    {
+      "patch_id": "r09600_c05504",
+      "split": "train",
+      "pair_id": "p11",
+      "beta": 2.5,
+      "failure_code": 3,
+      "reasons": [
+        "collision"
+      ]
+    },
+    {
+      "patch_id": "r09600_c05504",
+      "split": "train",
+      "pair_id": "p11",
+      "beta": 5.0,
+      "failure_code": 3,
+      "reasons": [
+        "collision"
+      ]
+    },
+    {
+      "patch_id": "r09600_c05504",
+      "split": "train",
+      "pair_id": "p11",
+      "beta": 10.0,
+      "failure_code": 3,
+      "reasons": [
+        "collision"
+      ]
+    },
+    {
+      "patch_id": "r09600_c05504",
+      "split": "train",
+      "pair_id": "p11",
+      "beta": 20.0,
+      "failure_code": 3,
+      "reasons": [
+        "collision"
+      ]
+    },
+    {
+      "patch_id": "r09600_c05504",
+      "split": "train",
+      "pair_id": "p11",
+      "beta": 30.0,
+      "failure_code": 3,
+      "reasons": [
+        "collision"
+      ]
+    },
+    {
+      "patch_id": "r09600_c05504",
+      "split": "train",
+      "pair_id": "p12",
+      "beta": 20.0,
+      "failure_code": 3,
+      "reasons": [
+        "collision"
+      ]
+    },
+    {
+      "patch_id": "r09600_c05504",
+      "split": "train",
+      "pair_id": "p15",
+      "beta": 1.0,
+      "failure_code": 3,
+      "reasons": [
+        "collision"
+      ]
+    },
+    {
+      "patch_id": "r09600_c05504",
+      "split": "train",
+      "pair_id": "p15",
+      "beta": 10.0,
+      "failure_code": 3,
+      "reasons": [
+        "collision"
+      ]
+    },
+    {
+      "patch_id": "r09600_c05504",
+      "split": "train",
+      "pair_id": "p15",
+      "beta": 20.0,
+      "failure_code": 3,
+      "reasons": [
+        "collision"
+      ]
+    }
+  ],
+  "storage_bytes": 395130670,
+  "runtime": {
+    "elapsed_s": 5739.316983500001,
+    "workers": 4,
+    "wrote": 2050,
+    "skipped": 100
+  },
+  "software": {
+    "python": "3.12.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "suspected_dtm_pit_patches": [
+    "r07936_c03328",
+    "r07936_c03456",
+    "r08064_c03328",
+    "r08064_c03456"
+  ],
+  "limitations": [
+    "Raw A* optimality applies to the discrete grid objective only.",
+    "Resampled trajectories are geometric paths, not time-parameterized rover trajectories.",
+    "Uniform arc-length resampling introduces geometric chord shortening.",
+    "Resampled path length is not guaranteed to be monotonic with beta.",
+    "Discrete A* metrics remain authoritative for discrete optimality and preference consistency.",
+    "Risk is a heuristic geometric proxy rather than a probability of rover failure.",
+    "The dataset provides within-site spatial generalization only.",
+    "Test terrain is steeper and higher-contrast than training terrain.",
+    "Overlapping patches within splits are spatially correlated.",
+    "Four test patches contain the same suspected DTM pit artifact.",
+    "Projected distance retains the documented Mars equirectangular distortion.",
+    "Each fixed planning condition has one deterministic A* expert path; the dataset does not establish conditional multimodality."
+  ],
+  "checksum_index": "checksums.jsonl",
+  "sample_index": "index.jsonl",
+  "manifest_checksum": "6164688f4680d98166c5d2bc5dca2b9344fe46fb3df38a11cebcc57101ce79ae"
+}

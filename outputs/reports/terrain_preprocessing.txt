@@ -1,0 +1,102 @@
+==============================================================================
+HiRISE TERRAIN PREPROCESSING REPORT
+full_dtm
+==============================================================================
+
+CRS decision
+The JPEG2000 GeoJP2 box does not carry the same Mars radius and equirectangular parameterization as the PDS label. The PDS label matches the DTM (D_MARS, radius 3395580 m, standard parallel -10 deg, central meridian 175.5 deg). Pixel values are read from the JP2, but the source CRS and affine passed to the resampler are the PDS label values. The embedded JP2 CRS is not used to reproject.
+
+ORTHO origin minus DTM origin: dX=1.0105412399293527 m, dY=-1.0105412723496556 m (scale x/y = 3.999999999999921, 3.999999999999921)
+
+Projection distance approximation
+Slope and roughness use the projected easting and northing spacing as the horizontal distance. On this equirectangular (equidistant cylindrical) sphere of radius 3395580 m, northing is true scale. Easting is true scale only on the standard parallel at -10.0 deg. At the scene center latitude (-14.5850 deg), one projected metre of easting covers 0.982704 m on the ground (map/ground = 1.017600). East-west derivatives computed from projected metres are therefore about 1.76% smaller than derivatives computed from local ground distance. The slope map keeps the projected-distance approximation and does not apply this correction.
+
+Elevation validity
+  sentinel_valid_count: 54581673
+  valid_count: 54581673
+  mask_additional_invalid: 0
+  mask_ignored_because_band_was_all_zero: 0
+  feature_valid_count: 54512202
+  negative_variance_clamped: 0
+  negative_variance_rejected: 0
+  negative_elevations_preserved: True
+  expected_full_grid_valid_count: 54581673
+  full_grid: True
+  matches_inspection_valid_count: True
+
+Physical statistics (valid pixels)
+  elevation: min=-1954.38623046875 max=-1833.559326171875 mean=-1935.041991069862 std=14.320355403935874 valid=54581673 invalid=16184155
+    percentiles: {'p1': -1947.5390625, 'p5': -1946.21923828125, 'p25': -1944.0970458984375, 'p50': -1937.263427734375, 'p75': -1931.5810546875, 'p90': -1927.0079345703125, 'p95': -1907.4412780761718, 'p99': -1865.8112731933593}
+    percentile note: Percentiles are estimated from a seeded batch reservoir of 2,000,000 pixels drawn from 54,581,673 valid pixels. Mean, standard deviation, minimum, maximum, and histograms are exact streaming results, not sample estimates.
+  slope: min=0.0 max=77.32538604736328 mean=4.4223004061034255 std=3.673422371431029 valid=54549904 invalid=16215924
+    percentiles: {'p1': 0.3609088063240051, 'p5': 0.8171101212501526, 'p25': 2.021491229534149, 'p50': 3.3930835723876953, 'p75': 5.564028978347778, 'p90': 8.925032520294195, 'p95': 11.861181831359858, 'p99': 18.387141475677495}
+    percentile note: Percentiles are estimated from a seeded batch reservoir of 2,000,000 pixels drawn from 54,549,904 valid pixels. Mean, standard deviation, minimum, maximum, and histograms are exact streaming results, not sample estimates.
+  roughness: min=0.00044895109022036195 max=1.721329689025879 mean=0.030899953022195392 std=0.022508679680206003 valid=54512202 invalid=16253626
+    percentiles: {'p1': 0.0072394286980852485, 'p5': 0.010545788705348969, 'p25': 0.017798156011849642, 'p50': 0.02551877312362194, 'p75': 0.036875540390610695, 'p90': 0.05295326635241508, 'p95': 0.06787703596055505, 'p99': 0.12049576148390771}
+    percentile note: Percentiles are estimated from a seeded batch reservoir of 2,000,000 pixels drawn from 54,512,202 valid pixels. Mean, standard deviation, minimum, maximum, and histograms are exact streaming results, not sample estimates.
+  risk: min=0.0027935670223087072 max=1.0 mean=0.13070301133412493 std=0.09541503138527703 valid=54512202 invalid=16253626
+    percentiles: {'p1': 0.022735751010477544, 'p5': 0.036045549809932714, 'p25': 0.06800995580852032, 'p50': 0.10398837551474571, 'p75': 0.16120022535324097, 'p90': 0.24903552383184435, 'p95': 0.32422845065593714, 'p99': 0.49173710852861413}
+    percentile note: Percentiles are estimated from a seeded batch reservoir of 2,000,000 pixels drawn from 54,512,202 valid pixels. Mean, standard deviation, minimum, maximum, and histograms are exact streaming results, not sample estimates.
+  traversability: min=0.007821201346814632 max=0.997206449508667 mean=0.8701708963824121 std=0.09273259370218184 valid=54430484 invalid=16335344
+    percentiles: {'p1': 0.5236208742856979, 'p5': 0.6797605842351914, 'p25': 0.83909772336483, 'p50': 0.896287590265274, 'p75': 0.9320663809776306, 'p90': 0.9540944755077362, 'p95': 0.9638946652412415, 'p99': 0.9772307884693145}
+    percentile note: Percentiles are estimated from a seeded batch reservoir of 2,000,000 pixels drawn from 54,430,484 valid pixels. Mean, standard deviation, minimum, maximum, and histograms are exact streaming results, not sample estimates.
+    population: Statistics use free cells only (obstacle_mask == 0). Blocked cells are stored as 0 and are excluded here.
+  base_cost: min=1.0139678716659546 max=5.9608941078186035 mean=1.6491455181025578 std=0.4636629685190889 valid=54430484 invalid=16335344
+    percentiles: {'p1': 1.1138459408283234, 'p5': 1.1805267333984375, 'p25': 1.3396681249141693, 'p50': 1.5185619592666626, 'p75': 1.8045114874839783, 'p90': 2.236323142051697, 'p95': 2.6011970281600942, 'p99': 3.381895687580109}
+    percentile note: Percentiles are estimated from a seeded batch reservoir of 2,000,000 pixels drawn from 54,430,484 valid pixels. Mean, standard deviation, minimum, maximum, and histograms are exact streaming results, not sample estimates.
+
+ORTHO / DTM valid overlap
+{"raster_pixels": 70765828, "valid_elevation_and_ortho": 54568343, "valid_elevation_only": 13330, "valid_ortho_only": 8964, "neither_valid": 16175191, "fraction_of_raster_with_both": 0.7711114890085085, "fraction_of_valid_elevation_with_ortho": 0.9997557788307442}
+
+Obstacle counts
+{
+  "missing_elevation": 16184155,
+  "invalid_derived_features": 69471,
+  "excessive_slope": 81337,
+  "excessive_roughness": 1141,
+  "excessive_slope_and_roughness": 760,
+  "combined_geometric": 81718,
+  "blocked_total": 16335344,
+  "free_total": 54430484,
+  "raster_pixels": 70765828,
+  "valid_elevation_pixels": 54581673,
+  "feature_valid_pixels": 54512202
+}
+
+Obstacle percentages
+  percent_of_raster:
+    missing_elevation: 22.870014%
+    invalid_derived_features: 0.098170%
+    excessive_slope: 0.114938%
+    excessive_roughness: 0.001612%
+    excessive_slope_and_roughness: 0.001074%
+    combined_geometric: 0.115477%
+    blocked_total: 23.083661%
+    free_total: 76.916339%
+  percent_of_valid_elevation:
+    missing_elevation: 0.000000%
+    invalid_derived_features: 0.127279%
+    excessive_slope: 0.149019%
+    excessive_roughness: 0.002090%
+    excessive_slope_and_roughness: 0.001392%
+    combined_geometric: 0.149717%
+    blocked_on_valid_elevation: 0.276996%
+    free_total: 99.723004%
+  percent_of_feature_valid:
+    excessive_slope: 0.149209%
+    excessive_roughness: 0.002093%
+    excessive_slope_and_roughness: 0.001394%
+    combined_geometric: 0.149908%
+    free_total: 99.850092%
+Risk, traversability, and base cost are heuristic planning proxies. They are not calibrated probabilities of rover failure or of a successful traverse. Base cost is a per-unit-distance multiplier; a later A* stage must multiply by step length and must treat obstacle_mask == 1 as forbidden. Preference-specific costs and footprint inflation are not part of this map.
+
+Nodata conventions
+  elevation_slope_roughness_ortho_risk_hillshade: float32 NaN, GeoTIFF NoData tag NaN when the driver accepts it. NaN means the quantity is undefined.
+  valid_mask: uint8, 1 = valid elevation, 0 = missing or invalid. No NoData tag.
+  feature_valid_mask: uint8, 1 = elevation, slope, and roughness all valid. No NoData tag.
+  ortho_valid_mask: uint8, 1 = aligned ORTHO coverage passed the minimum valid fraction.
+  obstacle_mask: uint8, 1 = blocked, 0 = free. Neither code is NoData. Invalid terrain is blocked, not stored as a third code.
+  traversability: float32. Free cells are 1 - risk. Blocked cells are 0. A value of 0 is therefore shared with a free cell whose risk is 1; planners must read obstacle_mask.
+  base_cost: float32. Free cells are 1 + alpha * risk, which is at least 1. Blocked cells are NaN. A* must also reject obstacle_mask == 1. This value is a per-unit-distance multiplier, not an edge length.
+
+==============================================================================

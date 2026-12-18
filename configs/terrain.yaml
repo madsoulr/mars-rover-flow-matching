@@ -1,0 +1,72 @@
+# Terrain preprocessing for the Spirit landing-site HiRISE stereo pair.
+# Paths are relative to the repository root unless absolute.
+
+inputs:
+  dtm: data/raw/DTEEC_001513_1655_001777_1650_U01.IMG
+  ortho: data/raw/PSP_001777_1650_RED_A_01_ORTHO.JP2
+  ortho_label: data/raw/PSP_001777_1650_RED_A_01_ORTHO.LBL
+  inspection_report: outputs/reports/data_inspection.json
+
+outputs:
+  processed_dir: data/processed
+  figures_dir: outputs/figures
+  reports_dir: outputs/reports
+
+processing:
+  # Overridden by --mode. Default avoids generating planning maps until requested.
+  mode: features
+  tile_size: 1024
+  # Full-grid verification target from the completed inspection.
+  # Used only to check the elevation mask. Null skips the check.
+  # Not used as a substitute for reading the raster.
+  expected_valid_elevation_count: 54581673
+
+roughness:
+  # Odd window. Radius is (window_size - 1) / 2; the 5x5 default has radius 2.
+  window_size: 5
+  require_full_neighborhood: true
+  # Residual variances below zero but above -tolerance are float roundoff
+  # and are clamped to zero. More negative values are rejected (set invalid).
+  negative_variance_tolerance_m2: 1.0e-8
+
+risk:
+  # Heuristic geometry proxy. Not a probability of rover failure.
+  # Weights must be non-negative and sum to 1 so risk stays in [0, 1].
+  slope_reference_deg: 25.0
+  roughness_reference_m: 0.5
+  slope_weight: 0.6
+  roughness_weight: 0.4
+
+obstacle:
+  # Experimental geometric constraints, not validated Spirit mobility limits.
+  # A pixel is blocked when slope >= maximum_slope_deg or
+  # roughness >= maximum_roughness_m, and also when elevation or derived
+  # features are invalid. Rover-footprint inflation is intentionally absent.
+  maximum_slope_deg: 25.0
+  maximum_roughness_m: 0.5
+
+cost:
+  # base_cost = 1 + alpha * risk on free cells. Dimensionless multiplier
+  # per unit distance. Blocked cells are stored as NaN.
+  alpha: 5.0
+
+statistics:
+  sample_size: 2000000
+  seed: 42
+  histogram_bins: 128
+  percentiles: [1, 5, 25, 50, 75, 90, 95, 99]
+
+hillshade:
+  # Azimuth is the direction the light comes FROM, clockwise from projected north.
+  azimuth_deg: 315.0
+  altitude_deg: 45.0
+
+visualization:
+  preview_max_dim: 1400
+
+ortho:
+  # Area-weighted fraction of valid source pixels required for a DTM cell
+  # to receive an aligned ORTHO value. Values below this stay invalid.
+  # 0.01 rejects numerical slivers while keeping partial real coverage,
+  # including a 4x4 block with only one valid source pixel (fraction 0.0625).
+  min_valid_fraction: 0.01

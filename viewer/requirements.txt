@@ -1,0 +1,8 @@
+# Local interactive viewer. Install once; the app then runs offline.
+# PyTorch is already provided by the project environment and is not reinstalled here.
+pyvista>=0.44
+trame>=3.6
+trame-vuetify>=2.7
+trame-vtk>=2.8
+trame-pyvista>=0.3
+vtk>=9.3

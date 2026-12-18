@@ -1,0 +1,31 @@
+{
+  "channels": [
+    "relative_elevation",
+    "slope",
+    "roughness",
+    "risk",
+    "obstacle_mask",
+    "feature_valid_mask"
+  ],
+  "elevation_relative_mean": -1.4967593164227584e-16,
+  "elevation_relative_std": 3.045703152179521,
+  "invalid_continuous_fill": 0.0,
+  "note": "Relative elevation is elevation minus the feature-valid mean of that patch. Slope and roughness use one training-set z-score. No per-patch min-max scaling.",
+  "risk": "identity on feature-valid finite cells; non-finite and invalid cells are 0",
+  "roughness_mean": 0.02974542124183526,
+  "roughness_std": 0.02098150035235537,
+  "slope_mean": 4.089282733658579,
+  "slope_std": 3.4040386609740914,
+  "training_patch_count": 1596,
+  "training_patch_sha256": "dc5d2b29f6b80689feeecd69a0bb1bc22fb26d9e0af95cf9c682d861a96c2335",
+  "units": {
+    "elevation_relative_std": "metre",
+    "roughness_mean": "metre",
+    "roughness_std": "metre",
+    "slope_mean": "degree",
+    "slope_std": "degree"
+  },
+  "valid_elevation_pixels": 104560098,
+  "valid_roughness_pixels": 104560098,
+  "valid_slope_pixels": 104560098
+}

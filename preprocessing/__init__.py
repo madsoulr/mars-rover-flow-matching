@@ -1,1 +1,1 @@
-"""Mars terrain preprocessing package (inspection stage)."""
+"""Mars terrain preprocessing for HiRISE DTM and ORTHO products."""

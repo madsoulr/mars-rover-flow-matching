@@ -1,0 +1,6 @@
+# Local terrain preprocessing. Not required for Colab training.
+# System dependency: GDAL with JPEG2000 support (libgdal, gdal-bin, libopenjp2).
+-r requirements.txt
+rasterio>=1.3
+pyproj>=3.6
+torch>=2.2

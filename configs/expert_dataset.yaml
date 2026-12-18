@@ -1,0 +1,53 @@
+# Expert trajectory dataset. Does not change the frozen terrain patches or the A* cost.
+# waypoint_count stays unset until the representation comparison selects one value.
+# Stage B writes to outputs/expert/stage_b, not data/trajectories/v1.
+
+dataset_dir: data/patches/v1
+expected_dataset_version: "1.0"
+expected_dataset_fingerprint: fa56004aae2425c4e9f93cad4901c0838aad16fc83c6e1d8753aa387c016edc3
+expected_counts:
+  accepted: 2150
+  train: 1596
+  val: 316
+  test: 238
+
+seed: 42
+risk_contrast_low_below: 0.16921571580072245
+risk_contrast_high_above: 0.21932699251919982
+
+# Stage B only. Validation and test patches are not used for this selection.
+stage_b_counts:
+  low_contrast: 34
+  moderate_contrast: 33
+  high_contrast: 33
+
+margin_pixels: 5
+max_sampling_attempts: 20000
+distance_bins:
+  - {name: short, min_m: 40, max_m: 80, count: 5, max_inclusive: false}
+  - {name: medium, min_m: 80, max_m: 160, count: 10, max_inclusive: false}
+  - {name: long, min_m: 160, max_m: 240, count: 5, max_inclusive: true}
+
+beta_values: [0, 1, 2.5, 5, 10, 20, 30]
+beta_reference: 30
+waypoint_counts_compared: [64, 128, 256]
+# Stage A selected 256. 64 and 128 miss the 1% p95 length-error gate.
+waypoint_count: 256
+
+monotonicity_atol: 1.0e-6
+significant_violation: 1.0e-4
+material_relative_change: 0.01
+material_length_floor_m: 0.05
+material_risk_floor: 0.05
+geometric_similarity_m: 0.5
+endpoint_tolerance_m: 0.01
+
+workers: 4
+
+outputs:
+  pilot_dir: outputs/pilot/trajectories
+  representation_dir: outputs/expert/representation
+  stage_b_dir: outputs/expert/stage_b
+  final_dir: data/trajectories/v1
+  reports_dir: outputs/reports/expert
+  figures_dir: outputs/figures/expert

@@ -1,0 +1,53 @@
+# Conditional flow matching on Expert Trajectory Dataset v1.0.
+# Terrain and trajectory archives are read only.
+
+terrain_dataset: data/patches/v1
+trajectory_dataset: data/trajectories/v1
+terrain_fingerprint: fa56004aae2425c4e9f93cad4901c0838aad16fc83c6e1d8753aa387c016edc3
+trajectory_fingerprint: 929db255d0865869a90d58f315d02fe216109b0c4c06e5948cbc96f65988bdad
+
+seed: 42
+waypoints: 256
+# Interior residual prior N(0, sigma^2 I) in normalized coordinates.
+sigma: 0.1
+preference: log1p
+beta_reference: 30
+
+batch_size: 32
+# Uniform AdamW rate for every parameter, including a lateral-skip baseline.
+learning_rate: 0.0003
+# Epochs without a better feasibility / objective-cost / waypoint-L2 checkpoint.
+early_stop_patience: 10
+weight_decay: 0.0001
+grad_clip: 1.0
+hidden_channels: 128
+local_channels: 32
+velocity_blocks: 3
+# Primary model predicts velocity directly. "lateral" keeps the perpendicular baseline.
+variant: velocity
+# Geometric penalties apply to r_t + (1-t) v. Zero leaves pure velocity matching.
+risk_loss_weight: 0.0
+obstacle_loss_weight: 0.0
+oob_loss_weight: 0.0
+length_loss_weight: 0.0
+smoothness_weight: 0.0
+
+overfit_samples: 64
+overfit_steps: 400
+pilot_patch_counts:
+  low_contrast: 50
+  moderate_contrast: 50
+  high_contrast: 50
+pilot_epochs: 20
+full_epochs: 20
+val_patches_per_class: 4
+eval_steps: 20
+cache_patches: 48
+num_workers: 0
+# CUDA only. Left off until a one-batch float32 comparison stays finite.
+mixed_precision: false
+
+risk_contrast_low_below: 0.16921571580072245
+risk_contrast_high_above: 0.21932699251919982
+
+output_dir: outputs/flow_matching

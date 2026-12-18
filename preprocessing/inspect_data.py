@@ -6,10 +6,6 @@ Inspects a HiRISE PDS DTM (.IMG with embedded label) and an orthorectified
 JPEG2000 image (.JP2 + optional detached .LBL) covering the Spirit landing
 site in Gusev Crater.
 
-This stage reports metadata, statistics, CRS compatibility, and alignment
-needs only. It does not generate slope/risk maps, patches, trajectories, or
-ML artifacts, and it never modifies the original raw files.
-
 Example
 -------
 python preprocessing/inspect_data.py \\

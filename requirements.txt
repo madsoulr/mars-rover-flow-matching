@@ -1,6 +1,8 @@
-# Mars HiRISE terrain inspection / preprocessing
-# System dependency: GDAL with JPEG2000 support (e.g. libgdal-dev, gdal-bin, libopenjp2-7)
+# Linux and Colab training dependencies.
+# The Colab GPU runtime already provides a CUDA build of PyTorch.
+# Do not pip-install torch from PyPI on Colab; that replaces the CUDA wheel.
+# On a fresh Linux machine, install the CUDA wheel from https://pytorch.org first.
 numpy>=1.26
-rasterio>=1.3
-pyproj>=3.6
+scipy>=1.11
 matplotlib>=3.8
+PyYAML>=6.0

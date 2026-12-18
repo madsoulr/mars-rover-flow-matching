@@ -1,7 +1,5 @@
 # Raw HiRISE products (Spirit / Gusev Crater)
 
-Do not modify files in this directory. Download from the HiRISE PDS archive:
-
 ```bash
 BASE=https://hirise-pds.lpl.arizona.edu/PDS/DTM/PSP/ORB_001500_001599/PSP_001513_1655_PSP_001777_1650
 

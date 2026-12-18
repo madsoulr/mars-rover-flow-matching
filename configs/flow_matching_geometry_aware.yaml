@@ -1,0 +1,79 @@
+# Full-data geometry-aware conditional flow matching.
+# Three epochs over every valid training trajectory. The test split is not loaded.
+
+terrain_dataset: data/patches/v1
+trajectory_dataset: data/trajectories/v1
+terrain_fingerprint: fa56004aae2425c4e9f93cad4901c0838aad16fc83c6e1d8753aa387c016edc3
+trajectory_fingerprint: 929db255d0865869a90d58f315d02fe216109b0c4c06e5948cbc96f65988bdad
+
+# Read-only. A Drive --output-dir must not refit or rewrite this file.
+normalization_path: outputs/flow_matching/normalization.json
+# Fixed 12-patch validation subset from the pilot. Not recomputed for this run.
+validation_selection: outputs/flow_matching/pilot/selection.json
+init_checkpoint: outputs/geometry/best.pt
+
+seed: 42
+waypoints: 256
+sigma: 0.1
+preference: log1p
+beta_reference: 30
+
+batch_size: 32
+learning_rate: 0.0001
+# 0 disables early stopping so the three epochs finish.
+early_stop_patience: 0
+weight_decay: 0.0001
+grad_clip: 1.0
+hidden_channels: 128
+local_channels: 32
+velocity_blocks: 3
+variant: velocity
+objective: flow_matching
+value_guidance: false
+value_loss_weight: 0
+
+prior: correlated
+prior_controls: 16
+
+# One pass over all 223,430 training trajectories. High-contrast pairs are not repeated.
+difficult_oversample: 1
+preference_groups: true
+preference_rank_weight: 0.01
+
+# Expert minimum clearance on all 223,430 training paths, same blocked mask and
+# segment samples as the training penalty: minimum 0.412 m, 1st percentile
+# 1.021 m, 5th percentile 4.255 m, 3.14% below 3 m (8.83% of high-contrast
+# paths). A 3 m margin would penalize those experts. 0.4 m sits under every
+# expert minimum, so the hinge is inactive on the supervision and still
+# penalizes generated samples closer than 0.4 m.
+clearance_margin_m: 0.4
+
+risk_loss_weight: 0.0006445114308727704
+obstacle_loss_weight: 0.10833220439963043
+oob_loss_weight: 0.04333288175985217
+length_loss_weight: 0.0020129542166684644
+smoothness_weight: 0.0028949957381741677
+
+overfit_samples: 64
+overfit_steps: 400
+pilot_patch_counts:
+  low_contrast: 50
+  moderate_contrast: 50
+  high_contrast: 50
+pilot_epochs: 20
+full_epochs: 3
+val_patches_per_class: 4
+# Integrator steps inside each validation. The optimization-step interval is below.
+eval_steps: 20
+eval_interval_steps: 1000
+cache_patches: 48
+num_workers: 0
+mixed_precision: false
+# CPU cache of cache_patches only. Batches move to the device one at a time.
+preload: false
+
+risk_contrast_low_below: 0.16921571580072245
+risk_contrast_high_above: 0.21932699251919982
+
+run_name: geometry_aware
+output_dir: outputs/flow_matching

@@ -5,6 +5,15 @@ data/raw/*.JP2
 data/raw/*.jp2
 data/raw/*.JP2.aux.xml
 
+# Derived terrain products (GeoTIFF). Reports and figures are small enough to keep.
+data/processed/
+
+# Terrain patches extracted from the frozen rasters.
+data/patches/
+
+# The trajectory sample index is 242 MB uncompressed. GitHub rejects files over 100 MB.
+data/trajectories/v1/index.jsonl
+
 # Python
 __pycache__/
 *.py[cod]
@@ -20,3 +29,7 @@ venv/
 
 # Matplotlib
 .matplotlib/
+.mplconfig/
+
+# Colab upload archive
+MarsFM.zip

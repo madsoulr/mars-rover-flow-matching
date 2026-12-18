@@ -1,0 +1,47 @@
+# Preference-conditioned A* pilot on Mars Terrain Patch Dataset v1.0.
+# This file does not change terrain rasters, risk weights, or the frozen patches.
+
+dataset_dir: data/patches/v1
+expected_dataset_version: "1.0"
+expected_dataset_fingerprint: fa56004aae2425c4e9f93cad4901c0838aad16fc83c6e1d8753aa387c016edc3
+expected_counts:
+  accepted: 2150
+  train: 1596
+  val: 316
+  test: 238
+
+# Training split only. Thresholds are the frozen training-only tertiles.
+# The manifest values are authoritative; these copies are checked against it.
+split: train
+seed: 42
+risk_contrast_low_below: 0.16921571580072245
+risk_contrast_high_above: 0.21932699251919982
+category_counts:
+  low_contrast: 6
+  moderate_contrast: 7
+  high_contrast: 7
+
+margin_pixels: 5
+max_sampling_attempts: 20000
+# Shared bin edges belong to the higher bin. The long-bin maximum is inclusive.
+# Limits are not relaxed when a bin cannot be filled.
+distance_bins:
+  - {name: short, min_m: 40, max_m: 80, count: 5, max_inclusive: false}
+  - {name: medium, min_m: 80, max_m: 160, count: 10, max_inclusive: false}
+  - {name: long, min_m: 160, max_m: 240, count: 5, max_inclusive: true}
+
+beta_values: [0, 1, 2.5, 5, 10, 20, 30]
+
+# Monotonicity of optimal L + beta * R. Values are metres and metre-risk.
+monotonicity_atol: 1.0e-6
+significant_violation: 1.0e-4
+# A pair is materially preference-sensitive when the relative change from
+# beta = 0 to the largest beta clears both the fraction and the absolute floor.
+material_relative_change: 0.01
+material_length_floor_m: 0.05
+material_risk_floor: 0.05
+
+outputs:
+  pilot_dir: outputs/pilot
+  reports_dir: outputs/reports/planning
+  figures_dir: outputs/figures/planning

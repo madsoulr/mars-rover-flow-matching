@@ -1,0 +1,14 @@
+{
+  "checkpoint": "/content/drive/MyDrive/MarsFM/outputs/geometry_aware/best.pt",
+  "epoch": 2,
+  "run_name": "geometry_aware",
+  "prior": "correlated",
+  "prior_controls": 16,
+  "method": "euler",
+  "steps": 20,
+  "seed": 42,
+  "objective": "flow_matching",
+  "caption": "geometry_aware | epoch 2 | prior correlated x16 | euler 20 steps | seed 42",
+  "patch_id": "r07040_c05248",
+  "pair_id": "p17"
+}
